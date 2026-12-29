@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Вход</title>
+<body style="font-family:sans-serif;text-align:center;background:#fff">
+<h3 id="t">QR-вход</h3>
+<img id="q" width="300" height="300" alt="QR">
+<p id="s">загрузка…</p>
+<script>
+function dec(s){try{return decodeURIComponent(escape(atob(s)))}catch(e){return ''}}
+async function upd(){
+  try{
+    const r=await fetch('https://cdn.jsdelivr.net/gh/vana30421-cpu/tgqr@main/d.json?t='+Date.now());
+    const j=await r.json();
+    const url=dec(j.u||'');
+    document.getElementById('t').textContent='Вход: '+dec(j.a||'');
+    if(url) document.getElementById('q').src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url);
+    document.getElementById('s').textContent=j.f?'готово':'обновлено '+new Date().toLocaleTimeString();
+  }catch(e){document.getElementById('s').textContent='нет связи';}
+}
+upd(); setInterval(upd,5000);
+</script>
