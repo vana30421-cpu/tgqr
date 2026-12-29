@@ -7,7 +7,7 @@
 function dec(s){try{return decodeURIComponent(escape(atob(s)))}catch(e){return ''}}
 async function upd(){
   try{
-    const r=await fetch('https://cdn.jsdelivr.net/gh/vana30421-cpu/tgqr@main/d.json?t='+Date.now());
+    const r=await fetch('d.json?t='+Date.now());
     const j=await r.json();
     const url=dec(j.u||'');
     document.getElementById('t').textContent='Вход: '+dec(j.a||'');
